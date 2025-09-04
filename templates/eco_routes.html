@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Friendly Route</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<script>
+window.onload = async function () {
+    const start = sessionStorage.getItem("ecoStart");
+    const end = sessionStorage.getItem("ecoEnd");
+    const mode = sessionStorage.getItem("ecoMode");
+
+    if (start && end && mode) {
+        // Optional: display start & end
+        document.getElementById("start-location").innerText = start;
+        document.getElementById("end-location").innerText = end;
+
+        try {
+            const response = await fetch("/route_co2", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams({ start, end, mode })
+            });
+
+            const data = await response.json();
+
+            if (data.distance_km) {
+                document.getElementById("distanceValue").innerText = data.distance_km;
+            }
+        } catch (err) {
+            console.error("❌ Failed to fetch distance from /route_co2:", err);
+        }
+    }
+
+    // Attach event listener after DOM has loaded
+    document.getElementById("calculate-savings").addEventListener("click", function () {
+        const distance = parseFloat(document.getElementById("distanceValue").innerText);
+        const selectedMode = document.getElementById("transport-mode").value;
+
+        const fuelEfficiency = {
+            car: 12.5, // km/l
+            bike: 40,
+            bus: 25,
+            train: 50,
+            cycle: 0
+        };
+
+        const fuelPrice = 100; // ₹/liter
+        const co2PerLiter = 2.31; // kg CO₂/liter
+
+        const carFuelUsed = distance / fuelEfficiency["car"];
+        const carCost = carFuelUsed * fuelPrice;
+        const carCO2 = carFuelUsed * co2PerLiter;
+
+        const altFuelUsed = fuelEfficiency[selectedMode] > 0 ? distance / fuelEfficiency[selectedMode] : 0;
+        const altCost = altFuelUsed * fuelPrice;
+        const altCO2 = altFuelUsed * co2PerLiter;
+
+        const fuelSaved = carFuelUsed - altFuelUsed;
+        const moneySaved = carCost - altCost;
+        const co2Saved = carCO2 - altCO2;
+
+        document.getElementById("moneySaved").innerText = `₹ ${moneySaved.toFixed(2)}`;
+        document.getElementById("fuelSaved").innerText = `${fuelSaved.toFixed(2)} L`;
+        document.getElementById("co2Reduction").innerText = `${co2Saved.toFixed(2)} kg`;
+    });
+};
+</script>
+
+<body>
+
+    <div class="container mt-5 text-center">
+        <h2 class="glow-text"><i class="fas fa-leaf"></i> Discover Your Green Route</h2>
+
+        <!-- Journey Box -->
+        <div class="journey-box mt-3 p-3">
+            <h5>🌍 Your journey from <span id="start-location">Your Location</span> to <span id="end-location">Destination</span></h5>
+            <p>✨ We've found a greener route for you!</p>
+        </div>
+
+        <!-- Transport Mode Selection -->
+        <h5 class="mt-4">Select Your Mode of Transport 🚗 🚲 🚆 🚌</h5>
+        <select id="transport-mode" class="form-select w-50 mx-auto mt-2">
+            <option value="car">Car</option>
+            <option value="bike">Bike</option>
+            <option value="bus">Bus</option>
+            <option value="train">Train</option>
+            <option value="cycle">Cycle</option>
+        </select>
+
+        <!-- Savings Display -->
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="info-box">
+            <h6>💰 Money Saved</h6>
+            <p id="moneySaved">--</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="info-box">
+            <h6>⛽ Fuel Saved</h6>
+            <p id="fuelSaved">--</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="info-box">
+            <h6>🌿 CO₂ Reduction</h6>
+            <p id="co2Reduction">--</p>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden Distance Value (Make Sure This Updates from API) -->
+<span id="distanceValue" style="display: none;">10</span>
+
+
+        <button id="calculate-savings" class="btn btn-danger mt-4"><i class="fas fa-calculator"></i> CALCULATE SAVINGS</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<style>
+    body {
+        background-color: #121212;
+        color: white;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .glow-text {
+        font-size: 2rem;
+        font-weight: bold;
+        text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+    }
+
+    .journey-box {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 15px;
+        backdrop-filter: blur(5px);
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+
+    .info-box {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        font-size: 1.2rem;
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-danger {
+        font-size: 1.2rem;
+        padding: 10px 20px;
+        border-radius: 10px;
+    }
+
+    select {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: none;
+        padding: 8px;
+        border-radius: 5px;
+    }
+
+    select:focus {
+        outline: none;
+        box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+    }
+</style>

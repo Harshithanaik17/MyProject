@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Estimator</title>
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS for Animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+    <style>
+        /* 🔥 Hero Section with Animated Background */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../images/eco-bg.jpg') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* 🌿 Floating Leaves Animation */
+        .floating-leaf {
+            position: absolute;
+            width: 40px;
+            animation: floatAnimation 10s infinite linear;
+        }
+
+        @keyframes floatAnimation {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        /* ✨ Parallax Effect */
+        .parallax {
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Menu -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">🌿 Carbon Footprint</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="{{ url_for('index') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('co2_estimation') }}">CO₂ Estimation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('route_co2_page') }}">Track CO₂</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('rewards') }}">Rewards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('leaderboard_page') }}">Leaderboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('learn_page') }}">Learn</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Animated Background -->
+    <header class="hero">
+        <h1 class="display-4 fw-bold" data-aos="fade-up">Track, Reduce & Offset Your Carbon Footprint</h1>
+        <p class="lead" data-aos="fade-up" data-aos-delay="200">Use our tools to estimate emissions, track trips & find greener routes.</p>
+        <a href="{{ url_for('co2_estimation') }}" class="btn btn-lg btn-success mt-3" data-aos="zoom-in"><i class="fas fa-calculator"></i> Start Estimating</a>
+
+        <!-- Floating Leaves Animation -->
+        <img src="../images/leaf1.png" class="floating-leaf" style="top: 20%; left: 10%;">
+        <img src="../images/leaf2.png" class="floating-leaf" style="top: 50%; left: 80%;">
+        <img src="../images/leaf3.png" class="floating-leaf" style="top: 70%; left: 30%;">
+    </header>
+
+    <!-- Live CO₂ Stats -->
+    <section class="parallax" style="background-image: url('../images/co2-stats.jpg');">
+        <h3 class="section-title" data-aos="fade-up">🌍 Global CO₂ Emissions</h3>
+        <div id="co2-counter" class="display-5 fw-bold text-danger" data-aos="zoom-in">Loading...</div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="container text-center my-5">
+        <h2 class="section-title" data-aos="fade-up">🌎 Make a Difference Today!</h2>
+        <p class="lead" data-aos="fade-up" data-aos-delay="200">Join the movement to reduce carbon footprints and create a cleaner planet.</p>
+        <a href="{{ url_for('learn_page') }}" class="btn btn-lg btn-primary mt-3" data-aos="zoom-in"><i class="fas fa-book"></i> Learn More</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">© 2025 Carbon Footprint Estimator | All Rights Reserved</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+</body>
+</html>

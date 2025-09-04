@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn About Carbon Footprint</title>
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS for Animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">🌿 Carbon Footprint</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('co2_estimation') }}">CO₂ Estimation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('route_co2_page') }}">Track CO₂</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('rewards') }}">Rewards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('leaderboard_page') }}">Leaderboard</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="{{ url_for('learn_page') }}">Learn</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container my-5">
+        <h2 class="text-center fw-bold" data-aos="fade-up">🌱 Learn About Carbon Footprint</h2>
+
+        <!-- Learning Sections -->
+        <div class="accordion mt-4" id="learnAccordion" data-aos="fade-up">
+            
+            <!-- Why Reduce CO₂ -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                        <i class="fas fa-leaf me-2"></i> Why Reduce Your CO₂ Emissions?
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#learnAccordion">
+                    <div class="accordion-body">
+                        Reducing your carbon footprint helps fight climate change and makes the planet more sustainable.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simple Steps -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                        <i class="fas fa-check-circle me-2"></i> Simple Steps to Reduce CO₂ Emissions
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#learnAccordion">
+                    <div class="accordion-body">
+                        <ul class="list-group">
+                            <li class="list-group-item">🚶 Walk or cycle instead of driving.</li>
+                            <li class="list-group-item">🚆 Use public transport whenever possible.</li>
+                            <li class="list-group-item">💡 Save electricity by using energy-efficient appliances.</li>
+                            <li class="list-group-item">🌳 Plant trees and support green initiatives.</li>
+                            <li class="list-group-item">🛍️ Use reusable bags, bottles, and containers.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interesting Facts -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                        <i class="fas fa-info-circle me-2"></i> Interesting Facts About Carbon Footprint
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#learnAccordion">
+                    <div class="accordion-body">
+                        <ul class="list-group">
+                            <li class="list-group-item">🌍 A single tree absorbs around 22 kg of CO₂ per year.</li>
+                            <li class="list-group-item">🚗 An average car emits about 4.6 metric tons of CO₂ annually.</li>
+                            <li class="list-group-item">💨 Air travel contributes to around 2.5% of global CO₂ emissions.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">© 2025 Carbon Footprint Estimator | All Rights Reserved</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+</body>
+</html>

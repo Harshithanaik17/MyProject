@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CO₂ Estimation</title>
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS for Animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">🌿 Carbon Footprint</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="{{ url_for('co2_estimation') }}">CO₂ Estimation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('route_co2_page') }}">Track CO₂</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('rewards') }}">Rewards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('leaderboard_page') }}">Leaderboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('learn_page') }}">Learn</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container my-5" data-aos="fade-up">
+        <h2 class="text-center fw-bold">Estimate Your CO₂ Emission</h2>
+
+        <!-- Tabs -->
+        <ul class="nav nav-pills justify-content-center my-4" id="co2-tabs">
+            <li class="nav-item">
+                <button class="nav-link active" onclick="showTab('manual')"><i class="fas fa-clipboard-list"></i> Manual Entry</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" onclick="showTab('upload')"><i class="fas fa-camera"></i> Upload Image</button>
+            </li>
+        </ul>
+
+        <!-- Manual Entry Form -->
+        <div id="manual" class="tab-content active">
+            <div class="card shadow p-4">
+                <h4 class="text-center">Enter Vehicle Details</h4>
+                
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Engine Size (L)</label>
+                        <input type="number" class="form-control" id="engine-size" placeholder="e.g. 2.0">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Cylinders</label>
+                        <input type="number" class="form-control" id="cylinders" placeholder="e.g. 4">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Fuel Consumption (L/100 km)</label>
+                        <input type="number" class="form-control" id="fuel-consumption" placeholder="e.g. 8.5">
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Fuel Type</label>
+                        <select class="form-select" id="fuel-type">
+                            <option value="petrol">Petrol</option>
+                            <option value="diesel">Diesel</option>
+                            <option value="cng">CNG</option>
+                            <option value="electric">Electric</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Transmission</label>
+                        <select class="form-select" id="transmission">
+                            <option value="automatic">Automatic</option>
+                            <option value="manual">Manual</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Drive Type</label>
+                        <select class="form-select" id="drive-type">
+                            <option value="fwd">FWD</option>
+                            <option value="rwd">RWD</option>
+                            <option value="awd">AWD</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-success w-100 mt-4" id="estimate-btn"><i class="fas fa-calculator"></i> Estimate CO₂</button>
+            </div>
+        </div>
+
+        <!-- Upload Image Section -->
+        <div id="upload" class="tab-content">
+            <div class="card shadow p-4">
+                <h4 class="text-center">Upload Vehicle Image</h4>
+                <input type="file" class="form-control" id="upload-image" accept="image/*">
+                <img id="image-preview" class="img-fluid mt-3 d-none" alt="Uploaded Image">
+                <button class="btn btn-primary w-100 mt-3" id="process-image"><i class="fas fa-search"></i> Process Image</button>
+            </div>
+        </div>
+
+        <!-- Result Box -->
+        <div id="co2-result-box" class="alert alert-warning text-center mt-4 d-none">
+            <p id="co2-result"></p>
+            <p id="vehicle-name" class="fw-bold text-success"></p>
+            <p id="co2-per-km" class="text-muted"></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">© 2025 Carbon Footprint Estimator | All Rights Reserved</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+</body>
+</html>

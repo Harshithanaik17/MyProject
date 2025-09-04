@@ -1,0 +1,20 @@
+{
+    "categories": {
+        "transport": [
+            "Carpooling can reduce emissions by 50% per person.",
+            "Switching to an electric vehicle can lower your carbon footprint by 70%.",
+            "Using public transport reduces CO₂ emissions by up to 45% compared to cars.",
+            "Cycling is a zero-emission way to travel and improves health."
+        ],
+        "energy": [
+            "Using LED bulbs instead of incandescent bulbs can save up to 80% energy.",
+            "Turning off unused electronics can reduce household energy waste by 30%.",
+            "Installing solar panels can reduce carbon emissions significantly over time."
+        ],
+        "waste": [
+            "Recycling aluminum cans saves 95% of the energy needed to make new ones.",
+            "Composting organic waste can reduce landfill methane emissions.",
+            "Reducing single-use plastics helps decrease ocean pollution."
+        ]
+    }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Rewards</title>
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS for Animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">🌿 Carbon Footprint</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('co2_estimation') }}">CO₂ Estimation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('route_co2_page') }}">Track CO₂</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="{{ url_for('rewards') }}">Rewards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('leaderboard_page') }}">Leaderboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('learn_page') }}">Learn</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container my-5">
+        <h2 class="text-center fw-bold" data-aos="fade-up">🎁 Earn Green Points & Rewards</h2>
+
+        <!-- Points Display -->
+        <div class="card shadow p-4 text-center mt-4" data-aos="fade-up">
+            <h4>Your Green Points</h4>
+            <h2 class="fw-bold text-success"><i class="fas fa-leaf"></i> <span id="user-points">0</span></h2>
+        </div>
+
+        <!-- Rewards List -->
+        <div class="row mt-4">
+            <!-- Reward 1 -->
+            <div class="col-md-4" data-aos="zoom-in">
+                <div class="card shadow p-3 text-center">
+                    <i class="fas fa-shopping-cart fa-3x text-success"></i>
+                    <h5 class="mt-3">10% Discount on Eco Products</h5>
+                    <p class="text-muted">Redeem for 100 points</p>
+                    <button class="btn btn-success w-100">Redeem</button>
+                </div>
+            </div>
+
+            <!-- Reward 2 -->
+            <div class="col-md-4" data-aos="zoom-in">
+                <div class="card shadow p-3 text-center">
+                    <i class="fas fa-bicycle fa-3x text-primary"></i>
+                    <h5 class="mt-3">Free Bicycle Rental</h5>
+                    <p class="text-muted">Redeem for 200 points</p>
+                    <button class="btn btn-primary w-100">Redeem</button>
+                </div>
+            </div>
+
+            <!-- Reward 3 -->
+            <div class="col-md-4" data-aos="zoom-in">
+                <div class="card shadow p-3 text-center">
+                    <i class="fas fa-tree fa-3x text-warning"></i>
+                    <h5 class="mt-3">Tree Planting in Your Name</h5>
+                    <p class="text-muted">Redeem for 500 points</p>
+                    <button class="btn btn-warning w-100">Redeem</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">© 2025 Carbon Footprint Estimator | All Rights Reserved</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+</body>
+</html>
